@@ -5,24 +5,28 @@ template.innerHTML = /*html*/ `
     :host {
       display: flex;
     }
-    .recipe {
+    .recipes {
       justify-content: center;
       align-content: center;
     }
   </style>
 
-  <section class="recipe">
-
+  <section class="recipes">
+    <p>hello</p>
   </section>
 `;
 
-class AppRecipeCard extends HTMLElement {
+class AppRecipes extends HTMLElement {
   constructor() {
     super();
 
     this.attachShadow({ mode: "open" });
     this.shadowRoot.appendChild(template.content.cloneNode(true));
   }
+
+  connectedCallback() {
+    console.log("Rendered");
+  }
 }
 
-customElements.define("app-recipe", AppRecipeCard);
+customElements.define("app-recipes", AppRecipes);

@@ -69,20 +69,7 @@ export default class RecipeService {
       youtube: meal.strYoutube,
       ingredients,
       source: meal.strSource,
+      lastFetched: Date.now(),
     };
   }
 }
-
-// async function main() {
-//   const service = new RecipeService();
-
-//   try {
-//     // const recipes = await service.fetchRandomRecipes();
-//     const recipe = await service.fetchRandomRecipe();
-//     console.log(recipe);
-//   } catch (error) {
-//     console.error(`Failed to fetch recipes: ${error.message}`);
-//   }
-// }
-
-// main();

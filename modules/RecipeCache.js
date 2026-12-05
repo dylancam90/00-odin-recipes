@@ -5,6 +5,7 @@ export default class RecipeCache {
   #dbName = "RecipesDB";
   #version = 1;
   #storeName = "recipes";
+  #CACHE_TTL = 24 * 60 * 60 * 1000;
 
   open() {
     return new Promise((resolve, reject) => {
@@ -50,7 +51,25 @@ export default class RecipeCache {
 
   // TODO
   saveRecipes(recipes) {
-    return;
+    return new Promise((resolve, reject) => {
+      const transaction = this.#db.transaction(this.#storeName, "readwrite");
+
+      const store = transaction.objectStore(this.#storeName);
+
+      recipes.forEach((recipe) => store.put(recipe));
+
+      transaction.oncomplete = () => {
+        resolve(`Recipes added ${recipes.length}`);
+      };
+
+      transaction.onerror = () => {
+        reject(transaction.error);
+      };
+
+      transaction.onabort = () => {
+        reject(transaction.error);
+      };
+    });
   }
 
   saveRecipe(recipe) {
@@ -88,6 +107,49 @@ export default class RecipeCache {
 
       request.onerror = () => {
         reject(request.error);
+      };
+    });
+  }
+
+  checkForRecipes() {
+    return new Promise((resolve, reject) => {
+      const transaction = this.#db.transaction(this.#storeName, "readonly");
+
+      const store = transaction.objectStore(this.#storeName);
+      const allRecipes = store.getAllKeys();
+
+      transaction.oncomplete = () => {
+        resolve(allRecipes.result.length);
+      };
+
+      transaction.onerror = () => {
+        reject(transaction.error);
+      };
+
+      transaction.onabort = () => {
+        reject(transaction.error);
+      };
+    });
+  }
+
+  clearRecipes() {
+    return new Promise((resolve, reject) => {
+      const transaction = this.#db.transaction(this.#storeName, "readwrite");
+
+      const store = transaction.objectStore(this.#storeName);
+
+      store.clear();
+
+      transaction.oncomplete = () => {
+        resolve("Database cleared");
+      };
+
+      transaction.onerror = () => {
+        reject(transaction.error);
+      };
+
+      transaction.onabort = () => {
+        reject(transaction.error);
       };
     });
   }
