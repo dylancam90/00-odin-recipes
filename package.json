@@ -2,12 +2,16 @@
   "name": "00-odin-recipes",
   "version": "1.0.0",
   "description": "Foundation recipes from The Odin Project",
-  "main": "main.js",
+  "main": "src/main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "test:watch": "node --test --watch"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9"
+  }
 }

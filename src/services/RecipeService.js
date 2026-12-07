@@ -21,14 +21,26 @@ export default class RecipeService {
 
   // Fetch batch of recipes
   async fetchRandomRecipes(count = 10) {
-    const recipes = [];
+    const recipes = new Map();
 
-    for (let i = 0; i < count; i++) {
+    const maxAttempts = count * 3;
+    let attempts = 0;
+
+    while (recipes.size < count && attempts < maxAttempts) {
+      attempts++;
+
       const recipe = await this.fetchRandomRecipe();
-      recipes.push(recipe);
+
+      recipes.set(recipe.id, recipe);
     }
 
-    return recipes;
+    if (recipes.size !== count) {
+      throw new Error(
+        `Unable to fetch ${count} unique recipes after ${attempts} attempts`,
+      );
+    }
+
+    return Array.from(recipes.values());
   }
 
   // Clean the data and restructure data

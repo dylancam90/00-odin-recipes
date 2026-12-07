@@ -49,17 +49,14 @@ export default class RecipeCache {
     });
   }
 
-  // TODO
-  saveRecipes(recipes) {
+  replaceRecipes(recipes) {
     return new Promise((resolve, reject) => {
       const transaction = this.#db.transaction(this.#storeName, "readwrite");
 
       const store = transaction.objectStore(this.#storeName);
 
-      recipes.forEach((recipe) => store.put(recipe));
-
       transaction.oncomplete = () => {
-        resolve(`Recipes added ${recipes.length}`);
+        resolve(recipes.length);
       };
 
       transaction.onerror = () => {
@@ -69,6 +66,15 @@ export default class RecipeCache {
       transaction.onabort = () => {
         reject(transaction.error);
       };
+
+      try {
+        store.clear();
+
+        recipes.forEach((recipe) => store.put(recipe));
+      } catch (error) {
+        transaction.abort();
+        reject(error);
+      }
     });
   }
 
@@ -111,15 +117,33 @@ export default class RecipeCache {
     });
   }
 
-  checkForRecipes() {
+  checkForRefresh() {
     return new Promise((resolve, reject) => {
       const transaction = this.#db.transaction(this.#storeName, "readonly");
 
       const store = transaction.objectStore(this.#storeName);
-      const allRecipes = store.getAllKeys();
+      const storedRecipes = store.getAllKeys();
 
-      transaction.oncomplete = () => {
-        resolve(allRecipes.result.length);
+      transaction.oncomplete = async () => {
+        try {
+          const total = storedRecipes.result.length;
+
+          if (total !== 10) {
+            resolve(true);
+            return;
+          }
+
+          const recipe = await this.getRecipe(storedRecipes.result[0]);
+          const lastFetched = recipe?.lastFetched ?? null;
+
+          const needsRefresh =
+            !Number.isFinite(lastFetched) ||
+            Date.now() - lastFetched >= this.#CACHE_TTL;
+
+          resolve(needsRefresh);
+        } catch (error) {
+          reject(error);
+        }
       };
 
       transaction.onerror = () => {
@@ -152,5 +176,10 @@ export default class RecipeCache {
         reject(transaction.error);
       };
     });
+  }
+
+  close() {
+    this.#db?.close();
+    this.#db = null;
   }
 }
