@@ -156,6 +156,28 @@ export default class RecipeCache {
     });
   }
 
+  getCachedRecipes() {
+    return new Promise((resolve, reject) => {
+      const transaction = this.#db.transaction(this.#storeName, "readonly");
+
+      const store = transaction.objectStore(this.#storeName);
+
+      const request = store.getAll();
+
+      transaction.oncomplete = () => {
+        resolve(request.result);
+      };
+
+      transaction.onerror = () => {
+        reject(transaction.error);
+      };
+
+      transaction.onabort = () => {
+        reject(transaction.error);
+      };
+    });
+  }
+
   clearRecipes() {
     return new Promise((resolve, reject) => {
       const transaction = this.#db.transaction(this.#storeName, "readwrite");

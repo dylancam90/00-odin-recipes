@@ -4,17 +4,8 @@ import RecipeCache from "./services/RecipeCache.js";
 // Import components
 import "./components/app-navbar.js";
 import "./components/app-recipes.js";
-// import "./components/app-recipe-card.js";
 
-/* 
-  TODO, find the best way to store these recipes locally while avoiding the pitfalls of the previous attempt,
-  start making components and putting them in the html
-*/
-
-async function main() {
-  const service = new RecipeService();
-  const cache = new RecipeCache();
-  /*            
+/*            
   hours | minutes | seconds | milli
   const CACHE_TTL = 24 * 60 * 60 * 1000; 
 
@@ -30,16 +21,49 @@ async function main() {
   const elapsed = Date.now() - lastFetched;
 */
 
+async function main() {
+  console.log("[main] Started");
+
+  const service = new RecipeService();
+  const cache = new RecipeCache();
+
   try {
+    console.log("[main] Opening database");
     await cache.open();
+
     const needsRefresh = await cache.checkForRefresh();
-    console.log("Refreshing?", needsRefresh);
+    console.log("[main] Needs refresh:", needsRefresh);
+
+    let recipes;
+
     if (needsRefresh) {
-      const recipes = await service.fetchRandomRecipes();
+      console.log("[main] Fetching recipes");
+
+      recipes = await service.fetchRandomRecipes();
+
+      console.log("[main] Fetched recipes:", recipes);
+
       await cache.replaceRecipes(recipes);
+
+      console.log("[main] Cache replaced");
+    } else {
+      console.log("[main] Retrieving cached recipes");
+
+      recipes = await cache.getCachedRecipes();
     }
+
+    console.log("[main] Recipes ready:", recipes);
+
+    const appRecipes = document.querySelector("app-recipes");
+
+    appRecipes.recipes = recipes;
+
+    console.log("[main] Recipes assigned");
   } catch (error) {
     console.error("Application error:", error);
+  } finally {
+    cache.close();
+    console.log("[main] Database closed");
   }
 }
 
