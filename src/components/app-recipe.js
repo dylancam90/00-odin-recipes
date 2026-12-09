@@ -7,7 +7,7 @@ template.innerHTML = /*html*/ `
   <article class="recipe"></article>
 `;
 
-class AppRecipeCard extends HTMLElement {
+class AppRecipe extends HTMLElement {
   #recipe = null;
 
   constructor() {
@@ -25,8 +25,6 @@ class AppRecipeCard extends HTMLElement {
   get recipe() {
     return this.#recipe;
   }
-
-  // TODO: Safely render external API data to prevent XSS.
 
   #getTemplate() {
     const {
@@ -59,7 +57,7 @@ class AppRecipeCard extends HTMLElement {
     `;
 
     return DOMPurify.sanitize(html, {
-      ALLOWED_TAGS: ["article", "img", "h2", "p"],
+      ALLOWED_TAGS: ["div", "img", "h2", "p"],
       ALLOWED_ATTR: ["class", "src", "alt"],
     });
   }
@@ -73,4 +71,4 @@ class AppRecipeCard extends HTMLElement {
   }
 }
 
-customElements.define("app-recipe", AppRecipeCard);
+customElements.define("app-recipe", AppRecipe);

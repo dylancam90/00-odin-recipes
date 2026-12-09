@@ -1,8 +1,9 @@
 // Import child component
 import "./app-recipe.js";
+import { debug } from "../utils/debug.js";
 
 const template = document.createElement("template");
-const stylesheet = new URL("../styles/components/recipe.css", import.meta.url);
+const stylesheet = new URL("../styles/components/recipes.css", import.meta.url);
 
 template.innerHTML = /*html*/ `
   <link rel="stylesheet" href="${stylesheet.href}">
@@ -21,7 +22,7 @@ class AppRecipes extends HTMLElement {
 
   connectedCallback() {
     this.render();
-    console.log("connectedCallback");
+    debug("connectedCallback");
   }
 
   set recipes(recipes) {
@@ -33,8 +34,6 @@ class AppRecipes extends HTMLElement {
   get recipes() {
     return this.#recipes;
   }
-
-  // TODO: Safely render external API data to prevent XSS.
 
   render() {
     const container = this.shadowRoot.querySelector(".recipes");

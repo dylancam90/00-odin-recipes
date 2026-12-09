@@ -1,5 +1,6 @@
 import { settings } from "../config/settings.js";
 import { parseDuration } from "../config/parseDuration.js";
+import { debug } from "../utils/debug.js";
 
 export default class RecipeCache {
   #db = null;
@@ -18,7 +19,7 @@ export default class RecipeCache {
 
       request.onsuccess = () => {
         this.#db = request.result;
-        console.log("Database opened successfully");
+        debug("Database opened successfully");
 
         resolve(this.#db);
       };

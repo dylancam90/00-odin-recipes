@@ -22,7 +22,7 @@ export default class RecipeService {
   }
 
   // Fetch batch of recipes
-  async fetchRandomRecipes(count = 10) {
+  async fetchRandomRecipes(count = settings.cache.recipeCount) {
     const recipes = new Map();
 
     const maxAttempts = count * settings.api.maxAttemptMultiplier;

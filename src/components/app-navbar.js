@@ -1,26 +1,8 @@
 const template = document.createElement("template");
+const stylesheet = new URL("../styles/components/navbar.css", import.meta.url);
 
 template.innerHTML = /*html*/ `
-  <style>
-    :host {
-      display: block;
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: grey;
-      color: white;
-      padding: 1rem;
-    }
-
-    ul {
-      display: flex;
-      gap: 1rem;
-      list-style: none;
-    }
-  </style>
+  <link rel="stylesheet" href="${stylesheet.href}">
 
   <nav class="nav">
     <h1>Odin Recipes</h1>
