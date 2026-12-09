@@ -1,11 +1,12 @@
-// TODO Implement saveRecipes, cache expiration, duplication, and other functions
+import { settings } from "../config/settings.js";
+import { parseDuration } from "../config/parseDuration.js";
 
 export default class RecipeCache {
   #db = null;
   #dbName = "RecipesDB";
   #version = 1;
   #storeName = "recipes";
-  #CACHE_TTL = 24 * 60 * 60 * 1000;
+  #CACHE_TTL = parseDuration(settings.cache.ttl);
 
   open() {
     return new Promise((resolve, reject) => {
@@ -128,7 +129,7 @@ export default class RecipeCache {
         try {
           const total = storedRecipes.result.length;
 
-          if (total !== 10) {
+          if (total !== settings.cache.recipeCount) {
             resolve(true);
             return;
           }

@@ -11,50 +11,13 @@
       crossorigin="anonymous"
     />
     <link rel="icon" type="image/png" href="./assets/icons/favicon.ico" />
-    <script type="module" src="./src/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+    <script type="module" src="./src/main.js"></script>
+    <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
-  <style>
-    .recipes {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-height: 100vh;
-      background-color: red;
-      padding: 100px 20vw;
-    }
-    .recipe {
-      background-color: blue;
-      justify-content: center;
-      align-items: center;
-      padding: 10px;
-    }
-  </style>
   <body>
     <app-navbar></app-navbar>
     <app-recipes></app-recipes>
-    <!-- <section class="recipes">
-      <article class="recipe">
-        <h2>Recipe name</h2>
-        <h3>Area</h3>
-        <p>category</p>
-        <p>country</p>
-        <p>description</p>
-      </article>
-      <article class="recipe">
-        <h2>Recipe name</h2>
-        <h3>Area</h3>
-        <p>category</p>
-        <p>country</p>
-        <p>description</p>
-      </article>
-      <article class="recipe">
-        <h2>Recipe name</h2>
-        <h3>Area</h3>
-        <p>category</p>
-        <p>country</p>
-        <p>description</p>
-      </article>
-    </section> -->
     <footer>
       <p>
         Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi aliquid

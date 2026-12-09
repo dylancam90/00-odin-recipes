@@ -1,16 +1,9 @@
 const template = document.createElement("template");
 
-template.innerHTML = /*html*/ `
-  <style>
-    :host {
-      display: flex;
-    }
-    .recipe {
-      justify-content: center;
-      align-content: center;
-    }
-  </style>
+const stylesheet = new URL("../styles/components/recipe.css", import.meta.url);
 
+template.innerHTML = /*html*/ `
+  <link rel="stylesheet" href="${stylesheet.href}">
   <article class="recipe"></article>
 `;
 
@@ -49,15 +42,26 @@ class AppRecipeCard extends HTMLElement {
       youtube,
     } = this.recipe;
 
-    return /*html*/ `
-    <article class="recipe-card">
-      <img src="${thumbnail}" alt="${name}">
-      <h2>${name}</h2>
-      <p>Category: ${category}</p>
-      <p>Area: ${area ?? "Unknown"}</p>
-      <p>Ingredients: ${ingredients.length}</p>
-    </article>
-  `;
+    const html = /*html*/ `
+      <img
+        class="recipe-image"
+        src="${thumbnail}"
+        alt="${name}"
+      >
+
+      <div class="recipe-content">
+        <h2 class="recipe-title">${name}</h2>
+
+        <p class="recipe-meta">Category: ${category}</p>
+        <p class="recipe-meta">Area: ${area}</p>
+        <p class="recipe-meta">Ingredients: ${ingredients.length}</p>
+      </div>
+    `;
+
+    return DOMPurify.sanitize(html, {
+      ALLOWED_TAGS: ["article", "img", "h2", "p"],
+      ALLOWED_ATTR: ["class", "src", "alt"],
+    });
   }
 
   render() {

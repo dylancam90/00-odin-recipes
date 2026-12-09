@@ -1,5 +1,7 @@
+import { settings } from "../config/settings.js";
+
 export default class RecipeService {
-  #uri = "https://www.themealdb.com/api/json/v1/1/random.php";
+  #uri = settings.api.url;
 
   // Fetch one recipe
   async fetchRandomRecipe() {
@@ -23,7 +25,7 @@ export default class RecipeService {
   async fetchRandomRecipes(count = 10) {
     const recipes = new Map();
 
-    const maxAttempts = count * 3;
+    const maxAttempts = count * settings.api.maxAttemptMultiplier;
     let attempts = 0;
 
     while (recipes.size < count && attempts < maxAttempts) {
@@ -71,16 +73,16 @@ export default class RecipeService {
     }
 
     return {
-      id: meal.idMeal,
-      name: meal.strMeal,
-      category: meal.strCategory,
-      area: meal.strArea,
-      country: meal.strCountry,
-      instructions: meal.strInstructions,
-      thumbnail: meal.strMealThumb,
-      youtube: meal.strYoutube,
+      id: meal.idMeal.trim(),
+      name: meal.strMeal?.trim() || "Unnamed",
+      category: meal.strCategory?.trim() || "Uncategorized",
+      area: meal.strArea?.trim() || "Unknown",
+      country: meal.strCountry?.trim() || "Unknown",
+      instructions: meal.strInstructions?.trim() || null,
+      thumbnail: meal.strMealThumb?.trim() || null,
+      youtube: meal.strYoutube?.trim() || null,
       ingredients,
-      source: meal.strSource,
+      source: meal.strSource?.trim() || null,
       lastFetched: Date.now(),
     };
   }

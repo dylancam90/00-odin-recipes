@@ -1,19 +1,11 @@
 // Import child component
-import "./app-recipe-card.js";
+import "./app-recipe.js";
 
 const template = document.createElement("template");
+const stylesheet = new URL("../styles/components/recipe.css", import.meta.url);
 
 template.innerHTML = /*html*/ `
-  <style>
-    :host {
-      display: flex;
-    }
-    .recipes {
-      justify-content: center;
-      align-content: center;
-    }
-  </style>
-
+  <link rel="stylesheet" href="${stylesheet.href}">
   <section class="recipes"></section>
 `;
 
@@ -48,7 +40,6 @@ class AppRecipes extends HTMLElement {
     const container = this.shadowRoot.querySelector(".recipes");
 
     container.replaceChildren();
-    console.log("hello", this.#recipes);
 
     for (const recipe of this.#recipes) {
       const card = document.createElement("app-recipe");

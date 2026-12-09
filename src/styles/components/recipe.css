@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.recipe {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.recipe:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.recipe-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.recipe-content {
+  padding: var(--spacing-md);
+}
+
+.recipe-title {
+  font-size: 1.25rem;
+  margin: 0 0 var(--spacing-sm);
+}
+
+.recipe-meta {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: var(--spacing-xs) 0;
+}
