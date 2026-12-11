@@ -1,5 +1,5 @@
 // Import child component
-import "./app-recipe.js";
+import "./app-recipe-card.js";
 import { debug } from "../utils/debug.js";
 
 const template = document.createElement("template");
@@ -41,7 +41,7 @@ class AppRecipes extends HTMLElement {
     container.replaceChildren();
 
     for (const recipe of this.#recipes) {
-      const card = document.createElement("app-recipe");
+      const card = document.createElement("app-recipe-card");
       card.recipe = recipe;
       container.appendChild(card);
     }

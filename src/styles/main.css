@@ -7,11 +7,19 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+
   margin: 0;
   min-height: 100vh;
+
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: system-ui, sans-serif;
+}
+
+main {
+  flex: 1;
 }
 
 app-navbar {
@@ -22,7 +30,8 @@ app-recipes {
   display: block;
 }
 
-footer {
+app-footer {
+  display: block;
   padding: var(--spacing-xl);
   background-color: var(--color-primary);
   color: white;

@@ -7,6 +7,7 @@ import RecipeCache from "./services/RecipeCache.js";
 // Import components
 import "./components/app-navbar.js";
 import "./components/app-recipes.js";
+import "./components/app-footer.js";
 
 // Use this to access and change settings within devtools: odin.settings
 globalThis.odin = {

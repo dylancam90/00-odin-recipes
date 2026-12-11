@@ -1,6 +1,9 @@
 const template = document.createElement("template");
 const stylesheet = new URL("../styles/components/navbar.css", import.meta.url);
 
+const home = new URL("../../", import.meta.url);
+const about = new URL("../../about/", import.meta.url);
+
 template.innerHTML = /*html*/ `
   <link rel="stylesheet" href="${stylesheet.href}">
 
@@ -8,9 +11,8 @@ template.innerHTML = /*html*/ `
     <h1>Odin Recipes</h1>
 
     <ul>
-      <li>Link 1</li>
-      <li>Link 2</li>
-      <li>Link 3</li>
+      <li><a href="${home.href}">Home</a></li>
+      <li><a href="${about.href}">About</a></li>
     </ul>
   </nav>
 `;

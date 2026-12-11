@@ -1,13 +1,18 @@
 const template = document.createElement("template");
 
-const stylesheet = new URL("../styles/components/recipe.css", import.meta.url);
+const stylesheet = new URL(
+  "../styles/components/recipe-card.css",
+  import.meta.url,
+);
+
+const recipePage = new URL("../../recipe/", import.meta.url);
 
 template.innerHTML = /*html*/ `
   <link rel="stylesheet" href="${stylesheet.href}">
   <article class="recipe"></article>
 `;
 
-class AppRecipe extends HTMLElement {
+class AppRecipeCard extends HTMLElement {
   #recipe = null;
 
   constructor() {
@@ -40,6 +45,9 @@ class AppRecipe extends HTMLElement {
       youtube,
     } = this.recipe;
 
+    const recipeUrl = new URL(recipePage);
+    recipeUrl.searchParams.set("id", id);
+
     const html = /*html*/ `
       <img
         class="recipe-image"
@@ -53,12 +61,13 @@ class AppRecipe extends HTMLElement {
         <p class="recipe-meta">Category: ${category}</p>
         <p class="recipe-meta">Area: ${area}</p>
         <p class="recipe-meta">Ingredients: ${ingredients.length}</p>
+        <a href="${recipeUrl.href}">View Recipe</a>
       </div>
     `;
 
     return DOMPurify.sanitize(html, {
-      ALLOWED_TAGS: ["div", "img", "h2", "p"],
-      ALLOWED_ATTR: ["class", "src", "alt"],
+      ALLOWED_TAGS: ["div", "img", "h2", "p", "a"],
+      ALLOWED_ATTR: ["class", "src", "alt", "href"],
     });
   }
 
@@ -71,4 +80,4 @@ class AppRecipe extends HTMLElement {
   }
 }
 
-customElements.define("app-recipe", AppRecipe);
+customElements.define("app-recipe-card", AppRecipeCard);
